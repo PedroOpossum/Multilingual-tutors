@@ -16,79 +16,188 @@ public class Main
 }
 
 
- 
-class MainMenu //Mason Morales
-{
-    public void displayMainMenu()
-    {
-        JFrame frame = new JFrame("Multilingual Tutors");
-        JPanel panel = new JPanel();
+class MainMenu {
 
-        //Sets the Icon for the Application
+    private JFrame frame;
+    private JPanel mainPanel;
+    private CardLayout cardLayout;
+
+    public void displayMainMenu() {
+
+        //Seting up the main frame
+        frame = new JFrame("Multilingual Tutors");
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setExtendedState(Frame.MAXIMIZED_BOTH);
+
         Image icon = new ImageIcon(Main.class.getResource("Logo.png")).getImage();
-        frame.setIconImage(icon); 
-        
-        //Sets the Dimensions and Layout
+        frame.setIconImage(icon);
+
+        //Layout manager to switch between panels
+        cardLayout = new CardLayout();
+        mainPanel = new JPanel(cardLayout);
+
+        //Create both panels
+        JPanel mainMenuPanel = displayMainMenuPanel();
+        JPanel loginPanel = displayLoginPanel();
+        JPanel signUpPanel = displaySignUpPanel();
+
+
+        // Add both panels to the card layout container
+        mainPanel.add(mainMenuPanel, "Main Menu");
+        mainPanel.add(loginPanel, "Login");
+        mainPanel.add(signUpPanel, "Sign up");
+
+
+        frame.add(mainPanel);
+        frame.setVisible(true);
+    }
+
+    private JPanel displayMainMenuPanel() {
+
+        //Creating main menu panel
+        JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
-        panel.add(Box.createRigidArea(new Dimension(0,200)));
+        panel.setBackground(Color.decode("#f0d184"));
+        panel.add(Box.createRigidArea(new Dimension(0, 200)));
 
-        //Changes background Color
-        panel.setBackground(Color.decode("#f0d184")); 
+        //Adding logo
+        JLabel logo = new JLabel(new ImageIcon("Logo.png"));
+        logo.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        //Adds Logo Image to the Menu
-        JLabel imageLabel = new JLabel(new ImageIcon("Logo.png"));
-        imageLabel.setAlignmentX(JLabel.CENTER_ALIGNMENT);
-
-
-        //Buttons for Login and Sign Up
+        //Creating buttons
         JButton loginButton = new JButton("Login");
         JButton signUpButton = new JButton("Sign Up");
 
-        //Changes Sizes
+        //Setting button properties
         Dimension buttonSize = new Dimension(500, 60);
         loginButton.setMaximumSize(buttonSize);
         signUpButton.setMaximumSize(buttonSize);
-        
-        //Center Buttons Horizontally
-        loginButton.setAlignmentX(JButton.CENTER_ALIGNMENT);
-        signUpButton.setAlignmentX(JButton.CENTER_ALIGNMENT);
 
-        //Change Font Size
+        loginButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+        signUpButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+
         loginButton.setFont(new Font("Arial", Font.BOLD, 30));
         signUpButton.setFont(new Font("Arial", Font.BOLD, 30));
 
-       
-        //Adding everything to the Frame
-        panel.add(imageLabel);
-        panel.add(Box.createVerticalStrut(100)); 
+        // Switch panels on click
+        loginButton.addActionListener(e -> cardLayout.show(mainPanel, "Login"));
+        signUpButton.addActionListener(e -> cardLayout.show(mainPanel, "Sign up"));
+
+        // Add components
+        panel.add(logo);
+        panel.add(Box.createVerticalStrut(100));
         panel.add(loginButton);
-        panel.add(Box.createVerticalStrut(75)); 
+        panel.add(Box.createVerticalStrut(75));
         panel.add(signUpButton);
-        frame.add(panel);
 
-
-        // Full screen and makes it visible
-        frame.setExtendedState(Frame.MAXIMIZED_BOTH);
-        frame.setVisible(true);
-     
-        // Close operation
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); 
+        return panel;
     }
 
+    private JPanel displayLoginPanel() {
 
-    public void displaySignUpMenu()
+        //Creating login panel
+        JPanel panel = new JPanel();
+        panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
+        panel.setBackground(Color.decode("#f0d184"));
+        panel.add(Box.createRigidArea(new Dimension(0, 100)));
 
-    {
-        JFrame signUpFrame = new JFrame("Sign Up");
-        JPanel signUpPanel = new JPanel();
-        signUpPanel.setBackground(Color.decode("#f0d184"));
+        // Title
+        JLabel title = new JLabel("Login");
+        title.setFont(new Font("Arial", Font.BOLD, 40));
+        title.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        JRadioButton tutorYesButton = new JRadioButton("Yes");
-        JRadioButton tutorNoButton = new JRadioButton("No");
+        
+        //Text fields for username and password
+        JTextField usernameField = new JTextField();
+        JPasswordField passwordField = new JPasswordField();
+        usernameField.setMaximumSize(new Dimension(400, 40));
+        passwordField.setMaximumSize(new Dimension(400, 40));
+        
+        //Button to submit 
+        JButton submit = new JButton("Login");
+        submit.setFont(new Font("Arial", Font.BOLD, 25));
+        submit.setAlignmentX(Component.CENTER_ALIGNMENT);
+        submit.setMaximumSize(new Dimension(300, 50));
 
+        //Button to go back to main menu
+        JButton backButton = new JButton("Back");
+        backButton.setFont(new Font("Arial", Font.BOLD, 25));
+        backButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+        backButton.setMaximumSize(new Dimension(300, 50));
+
+        // Go back to main menu
+        backButton.addActionListener(e -> cardLayout.show(mainPanel, "Main Menu"));
+
+        panel.add(title);
+        panel.add(Box.createVerticalStrut(50));
+        panel.add(usernameField);
+        panel.add(Box.createVerticalStrut(20));
+        panel.add(passwordField);
+        panel.add(Box.createVerticalStrut(100));
+        panel.add(submit);
+        panel.add(Box.createVerticalStrut(20));
+        panel.add(backButton);
+
+        return panel;
     }
 
+    private JPanel displaySignUpPanel() {
+
+        //Creating sign up panel
+        JPanel panel = new JPanel();
+        panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
+        panel.setBackground(Color.decode("#f0d184"));
+        panel.add(Box.createRigidArea(new Dimension(0, 100)));
+
+        // Title
+        JLabel title = new JLabel("Sign Up");
+        title.setFont(new Font("Arial", Font.BOLD, 40));
+        title.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+        
+        //Text fields for username and password
+        JTextField usernameField = new JTextField();
+        JPasswordField passwordField = new JPasswordField();
+        usernameField.setMaximumSize(new Dimension(400, 40));
+        passwordField.setMaximumSize(new Dimension(400, 40));
+        
+        // Radio buttons for tutor selection
+        JRadioButton tutorYesButton = new JRadioButton("Tutor");
+        JRadioButton tutorNoButton = new JRadioButton("Student");
+        ButtonGroup tutorOption = new ButtonGroup();
+        tutorOption.add(tutorYesButton);
+        tutorOption.add(tutorNoButton);
+
+        //Button to submit 
+        JButton submit = new JButton("Submit");
+        submit.setFont(new Font("Arial", Font.BOLD, 25));
+        submit.setAlignmentX(Component.CENTER_ALIGNMENT);
+        submit.setMaximumSize(new Dimension(300, 50));
+
+        //Button to go back to main menu
+        JButton backButton = new JButton("Back");
+        backButton.setFont(new Font("Arial", Font.BOLD, 25));
+        backButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+        backButton.setMaximumSize(new Dimension(300, 50));
+
+        // Go back to main menu
+        backButton.addActionListener(e -> cardLayout.show(mainPanel, "Main Menu"));
+
+        panel.add(title);
+        panel.add(Box.createVerticalStrut(50));
+        panel.add(usernameField);
+        panel.add(Box.createVerticalStrut(20));
+        panel.add(passwordField);
+        panel.add(Box.createVerticalStrut(100));
+        panel.add(submit);
+        panel.add(Box.createVerticalStrut(20));
+        panel.add(backButton);
+
+        return panel;
+    }
 }
+
+
 
 //Mason Morales
 class SignLoginSystem
